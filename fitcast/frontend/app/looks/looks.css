@@ -1,0 +1,13 @@
+.looks-worn { margin-left: auto; padding: 5px 10px; border: 1px solid var(--blue); border-radius: 999px; background: transparent; color: var(--blue); font: 11px var(--font-mono), monospace; letter-spacing: .04em; cursor: pointer; }
+.looks-meta em + .looks-worn { margin-left: 8px; }
+.looks-worn:hover:not(:disabled) { background: var(--blue); color: #fff; }
+.looks-worn:disabled { cursor: default; border-color: var(--rule); color: var(--muted); }
+
+.looks-products { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.looks-products a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 8px; border: 1px solid var(--rule); background: #fff; color: var(--ink); text-decoration: none; }
+.looks-products a:hover { border-color: var(--blue); }
+.looks-products img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); }
+.looks-product-name { font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.looks-product-shop { font: 11px var(--font-mono), monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.looks-products b { margin-top: auto; font: 500 14px var(--font-mono), monospace; color: var(--blue); }
+@media (max-width: 520px) { .looks-products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

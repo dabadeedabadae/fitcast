@@ -1,0 +1,2722 @@
+{
+  "generatedAt": "2026-11-29T06:25:14.249Z",
+  "figures": [
+    "outfit01",
+    "outfit02",
+    "outfit03",
+    "outfit04",
+    "outfit05",
+    "outfit06",
+    "outfit07",
+    "outfit08",
+    "outfit09",
+    "outfit10",
+    "outfit11",
+    "outfit12",
+    "outfit13",
+    "outfit14",
+    "outfit15",
+    "outfit16",
+    "outfit17",
+    "outfit18",
+    "outfit19",
+    "outfit20",
+    "outfit21",
+    "outfit22",
+    "outfit23",
+    "outfit24",
+    "outfit25",
+    "outfit26",
+    "outfit27",
+    "outfit28",
+    "outfit29",
+    "outfit30",
+    "outfit31",
+    "outfit32",
+    "outfit33",
+    "outfit34",
+    "outfit35"
+  ],
+  "photos": [
+    {
+      "photo": "longsleeve_107dd572",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [
+        "sleeve left in the photo: sleeve edges are 0.19 / 1.14 of hem width"
+      ],
+      "baseColor": "#3d5e53",
+      "outfit02": {
+        "verdict": "WARN",
+        "front": 312,
+        "sleeves": 147,
+        "base": 950,
+        "corrX": 0.959,
+        "corrY": 0.818,
+        "corrSleeve": -0.019,
+        "folded": 0,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = -0.02"
+        ]
+      },
+      "outfit03": {
+        "verdict": "WARN",
+        "front": 503,
+        "sleeves": 141,
+        "base": 692,
+        "corrX": 0.95,
+        "corrY": 0.814,
+        "corrSleeve": 0.355,
+        "folded": 2,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.35"
+        ]
+      },
+      "outfit04": {
+        "verdict": "WARN",
+        "front": 2920,
+        "sleeves": 690,
+        "base": 4756,
+        "corrX": 0.959,
+        "corrY": 0.823,
+        "corrSleeve": 0.155,
+        "folded": 6,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.16"
+        ]
+      },
+      "outfit05": {
+        "verdict": "WARN",
+        "front": 3269,
+        "sleeves": 202,
+        "base": 5707,
+        "corrX": 0.912,
+        "corrY": 0.78,
+        "corrSleeve": 0.31,
+        "folded": 7,
+        "errors": [
+          "снимок перевёрнут или смазан: corr(y, v) = 0.78",
+          "рукав развёрнут не от плеча к манжете: corr = 0.31"
+        ]
+      },
+      "outfit06": {
+        "verdict": "WARN",
+        "front": 2115,
+        "sleeves": 208,
+        "base": 3169,
+        "corrX": 0.955,
+        "corrY": 0.778,
+        "corrSleeve": 0.162,
+        "folded": 0,
+        "errors": [
+          "снимок перевёрнут или смазан: corr(y, v) = 0.78",
+          "рукав развёрнут не от плеча к манжете: corr = 0.16"
+        ]
+      },
+      "outfit07": {
+        "verdict": "WARN",
+        "front": 3391,
+        "sleeves": 440,
+        "base": 5157,
+        "corrX": 0.949,
+        "corrY": 0.851,
+        "corrSleeve": -0.046,
+        "folded": 10,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = -0.05"
+        ]
+      },
+      "outfit13": {
+        "verdict": "WARN",
+        "front": 2138,
+        "sleeves": 503,
+        "base": 3338,
+        "corrX": 0.975,
+        "corrY": 0.749,
+        "corrSleeve": 0.231,
+        "folded": 6,
+        "errors": [
+          "снимок перевёрнут или смазан: corr(y, v) = 0.75",
+          "рукав развёрнут не от плеча к манжете: corr = 0.23"
+        ]
+      },
+      "outfit14": {
+        "verdict": "WARN",
+        "front": 1822,
+        "sleeves": 84,
+        "base": 2895,
+        "corrX": 0.948,
+        "corrY": 0.933,
+        "corrSleeve": 0.278,
+        "folded": 2,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.28"
+        ]
+      },
+      "outfit16": {
+        "verdict": "WARN",
+        "front": 2183,
+        "sleeves": 868,
+        "base": 4029,
+        "corrX": 0.987,
+        "corrY": 0.717,
+        "corrSleeve": 0.265,
+        "folded": 4,
+        "errors": [
+          "снимок перевёрнут или смазан: corr(y, v) = 0.72",
+          "рукав развёрнут не от плеча к манжете: corr = 0.27"
+        ]
+      },
+      "outfit19": {
+        "verdict": "WARN",
+        "front": 917,
+        "sleeves": 98,
+        "base": 2445,
+        "corrX": 0.934,
+        "corrY": 0.894,
+        "corrSleeve": 0.168,
+        "folded": 4,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.17"
+        ]
+      },
+      "outfit22": {
+        "verdict": "WARN",
+        "front": 1659,
+        "sleeves": 142,
+        "base": 1572,
+        "corrX": 0.901,
+        "corrY": 0.909,
+        "corrSleeve": 0.275,
+        "folded": 0,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.28"
+        ]
+      },
+      "outfit23": {
+        "verdict": "WARN",
+        "front": 2044,
+        "sleeves": 480,
+        "base": 3228,
+        "corrX": 0.965,
+        "corrY": 0.876,
+        "corrSleeve": 0.12,
+        "folded": 15,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.12"
+        ]
+      },
+      "outfit31": {
+        "verdict": "WARN",
+        "front": 1185,
+        "sleeves": 241,
+        "base": 2711,
+        "corrX": 0.961,
+        "corrY": 0.856,
+        "corrSleeve": 0.022,
+        "folded": 20,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.02"
+        ]
+      },
+      "outfit33": {
+        "verdict": "WARN",
+        "front": 2237,
+        "sleeves": 504,
+        "base": 2739,
+        "corrX": 0.99,
+        "corrY": 0.751,
+        "corrSleeve": 0.191,
+        "folded": 12,
+        "errors": [
+          "снимок перевёрнут или смазан: corr(y, v) = 0.75",
+          "рукав развёрнут не от плеча к манжете: corr = 0.19"
+        ]
+      },
+      "outfit34": {
+        "verdict": "WARN",
+        "front": 2374,
+        "sleeves": 136,
+        "base": 3266,
+        "corrX": 0.963,
+        "corrY": 0.899,
+        "corrSleeve": 0.204,
+        "folded": 0,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.20"
+        ]
+      }
+    },
+    {
+      "photo": "longsleeve_582f7f10",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#9dbc98",
+      "outfit02": {
+        "verdict": "PASS",
+        "front": 312,
+        "sleeves": 147,
+        "base": 950,
+        "corrX": 0.983,
+        "corrY": 0.988,
+        "corrSleeve": 0.987,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit03": {
+        "verdict": "PASS",
+        "front": 503,
+        "sleeves": 141,
+        "base": 692,
+        "corrX": 0.979,
+        "corrY": 0.988,
+        "corrSleeve": 0.984,
+        "folded": 4,
+        "errors": []
+      },
+      "outfit04": {
+        "verdict": "PASS",
+        "front": 2920,
+        "sleeves": 690,
+        "base": 4756,
+        "corrX": 0.974,
+        "corrY": 0.986,
+        "corrSleeve": 0.976,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit05": {
+        "verdict": "PASS",
+        "front": 3269,
+        "sleeves": 202,
+        "base": 5707,
+        "corrX": 0.949,
+        "corrY": 0.993,
+        "corrSleeve": 0.968,
+        "folded": 9,
+        "errors": []
+      },
+      "outfit06": {
+        "verdict": "PASS",
+        "front": 2115,
+        "sleeves": 208,
+        "base": 3169,
+        "corrX": 0.965,
+        "corrY": 0.996,
+        "corrSleeve": 0.967,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit07": {
+        "verdict": "PASS",
+        "front": 3391,
+        "sleeves": 440,
+        "base": 5157,
+        "corrX": 0.953,
+        "corrY": 0.993,
+        "corrSleeve": 0.986,
+        "folded": 9,
+        "errors": []
+      },
+      "outfit13": {
+        "verdict": "PASS",
+        "front": 2138,
+        "sleeves": 503,
+        "base": 3338,
+        "corrX": 0.981,
+        "corrY": 0.993,
+        "corrSleeve": 0.961,
+        "folded": 4,
+        "errors": []
+      },
+      "outfit14": {
+        "verdict": "PASS",
+        "front": 1822,
+        "sleeves": 84,
+        "base": 2895,
+        "corrX": 0.97,
+        "corrY": 0.997,
+        "corrSleeve": 0.965,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit16": {
+        "verdict": "PASS",
+        "front": 2183,
+        "sleeves": 868,
+        "base": 4029,
+        "corrX": 0.987,
+        "corrY": 0.994,
+        "corrSleeve": 0.953,
+        "folded": 5,
+        "errors": []
+      },
+      "outfit19": {
+        "verdict": "PASS",
+        "front": 917,
+        "sleeves": 98,
+        "base": 2445,
+        "corrX": 0.97,
+        "corrY": 0.98,
+        "corrSleeve": 0.966,
+        "folded": 5,
+        "errors": []
+      },
+      "outfit22": {
+        "verdict": "PASS",
+        "front": 1659,
+        "sleeves": 142,
+        "base": 1572,
+        "corrX": 0.968,
+        "corrY": 0.998,
+        "corrSleeve": 0.963,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit23": {
+        "verdict": "PASS",
+        "front": 2044,
+        "sleeves": 480,
+        "base": 3228,
+        "corrX": 0.98,
+        "corrY": 0.996,
+        "corrSleeve": 0.973,
+        "folded": 12,
+        "errors": []
+      },
+      "outfit31": {
+        "verdict": "PASS",
+        "front": 1185,
+        "sleeves": 241,
+        "base": 2711,
+        "corrX": 0.973,
+        "corrY": 0.998,
+        "corrSleeve": 0.967,
+        "folded": 19,
+        "errors": []
+      },
+      "outfit33": {
+        "verdict": "PASS",
+        "front": 2237,
+        "sleeves": 504,
+        "base": 2739,
+        "corrX": 0.993,
+        "corrY": 0.991,
+        "corrSleeve": 0.971,
+        "folded": 13,
+        "errors": []
+      },
+      "outfit34": {
+        "verdict": "PASS",
+        "front": 2374,
+        "sleeves": 136,
+        "base": 3266,
+        "corrX": 0.987,
+        "corrY": 0.998,
+        "corrSleeve": 0.961,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "pants_4cc4e673",
+      "category": "pants",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#606b7a",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 85,
+        "legs": 73,
+        "base": 280,
+        "corrX": 0.976,
+        "corrY": 0.987,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit02": {
+        "verdict": "PASS",
+        "front": 124,
+        "legs": 96,
+        "base": 312,
+        "corrX": 0.98,
+        "corrY": 0.978,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit03": {
+        "verdict": "PASS",
+        "front": 137,
+        "legs": 103,
+        "base": 327,
+        "corrX": 0.973,
+        "corrY": 0.988,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit04": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.977,
+        "corrY": 0.988,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit05": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.978,
+        "corrY": 0.987,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit06": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.977,
+        "corrY": 0.988,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit07": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.977,
+        "corrY": 0.988,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit08": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.987,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit09": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.987,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit10": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.987,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.982,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit12": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit13": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit14": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.976,
+        "corrY": 0.987,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.987,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit16": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.987,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit18": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit19": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.987,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit20": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.976,
+        "corrY": 0.987,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit22": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit23": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit24": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.973,
+        "corrY": 0.988,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit25": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit27": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit28": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit29": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit30": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit31": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit33": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit34": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit35": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.984,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "pants_9cb9ae19",
+      "category": "pants",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#2e2e2d",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 85,
+        "legs": 73,
+        "base": 280,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit02": {
+        "verdict": "PASS",
+        "front": 124,
+        "legs": 96,
+        "base": 312,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit03": {
+        "verdict": "PASS",
+        "front": 137,
+        "legs": 103,
+        "base": 327,
+        "corrX": 0.996,
+        "corrY": 0.977,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit04": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit05": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit06": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit07": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit08": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit09": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit10": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.963,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit12": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit13": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit14": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit16": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit18": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit19": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit20": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.998,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit22": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit23": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit24": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.997,
+        "corrY": 0.976,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit25": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit27": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit28": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit29": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit30": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit31": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit33": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit34": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit35": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.998,
+        "corrY": 0.964,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "pants_e0dc1f06",
+      "category": "pants",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#b95769",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 85,
+        "legs": 73,
+        "base": 280,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit02": {
+        "verdict": "PASS",
+        "front": 124,
+        "legs": 96,
+        "base": 312,
+        "corrX": 0.988,
+        "corrY": 0.996,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit03": {
+        "verdict": "PASS",
+        "front": 137,
+        "legs": 103,
+        "base": 327,
+        "corrX": 0.987,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit04": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.989,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit05": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.989,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit06": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.989,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit07": {
+        "verdict": "PASS",
+        "front": 83,
+        "legs": 72,
+        "base": 282,
+        "corrX": 0.989,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit08": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit09": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit10": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.989,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit12": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit13": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit14": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.989,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit16": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit18": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit19": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit20": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.989,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit22": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit23": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit24": {
+        "verdict": "PASS",
+        "front": 84,
+        "legs": 72,
+        "base": 281,
+        "corrX": 0.99,
+        "corrY": 0.999,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit25": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit27": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit28": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit29": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit30": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit31": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit33": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit34": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit35": {
+        "verdict": "PASS",
+        "front": 113,
+        "legs": 94,
+        "base": 325,
+        "corrX": 0.986,
+        "corrY": 0.995,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_0fc3fbae",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#d3cfd0",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.956,
+        "corrY": 0.994,
+        "corrSleeve": 0.904,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.996,
+        "corrY": 0.987,
+        "corrSleeve": 0.931,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.945,
+        "corrY": 0.994,
+        "corrSleeve": 0.926,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.965,
+        "corrY": 0.985,
+        "corrSleeve": 0.994,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.973,
+        "corrY": 0.996,
+        "corrSleeve": 0.912,
+        "folded": 19,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.969,
+        "corrY": 0.995,
+        "corrSleeve": 0.936,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.959,
+        "corrY": 0.995,
+        "corrSleeve": 0.97,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_29d44695",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#b4b3b1",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.957,
+        "corrY": 0.996,
+        "corrSleeve": 0.993,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.996,
+        "corrY": 0.993,
+        "corrSleeve": 0.98,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.947,
+        "corrY": 0.994,
+        "corrSleeve": 0.992,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.966,
+        "corrY": 0.987,
+        "corrSleeve": 1,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.974,
+        "corrY": 0.996,
+        "corrSleeve": 0.995,
+        "folded": 25,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.971,
+        "corrY": 0.997,
+        "corrSleeve": 0.993,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.961,
+        "corrY": 0.985,
+        "corrSleeve": 0.978,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_2aff1c58",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#d5d2ce",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.963,
+        "corrY": 0.993,
+        "corrSleeve": 0.96,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.998,
+        "corrY": 0.986,
+        "corrSleeve": 0.957,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.953,
+        "corrY": 0.992,
+        "corrSleeve": 0.948,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.97,
+        "corrY": 0.982,
+        "corrSleeve": 0.989,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.977,
+        "corrY": 0.995,
+        "corrSleeve": 0.934,
+        "folded": 21,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.974,
+        "corrY": 0.994,
+        "corrSleeve": 0.959,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.965,
+        "corrY": 0.994,
+        "corrSleeve": 0.962,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_2df565b9",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [],
+      "baseColor": "#f1804b",
+      "outfit01": {
+        "verdict": "WARN",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.906,
+        "corrY": 0.878,
+        "corrSleeve": 0.316,
+        "folded": 2,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.32"
+        ]
+      },
+      "outfit11": {
+        "verdict": "WARN",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.965,
+        "corrY": 0.888,
+        "corrSleeve": 0.484,
+        "folded": 9,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.48",
+          "перевёрнутых треугольников в развёртке: 5.3 %"
+        ]
+      },
+      "outfit15": {
+        "verdict": "WARN",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.887,
+        "corrY": 0.888,
+        "corrSleeve": 0.47,
+        "folded": 17,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.47"
+        ]
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.802,
+        "corrY": 0.879,
+        "corrSleeve": 0.92,
+        "folded": 17,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "WARN",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.923,
+        "corrY": 0.87,
+        "corrSleeve": 0.492,
+        "folded": 76,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.49"
+        ]
+      },
+      "outfit26": {
+        "verdict": "WARN",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.921,
+        "corrY": 0.907,
+        "corrSleeve": 0.499,
+        "folded": 39,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.50"
+        ]
+      },
+      "outfit32": {
+        "verdict": "WARN",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.872,
+        "corrY": 0.912,
+        "corrSleeve": 0.702,
+        "folded": 38,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.70"
+        ]
+      }
+    },
+    {
+      "photo": "tshirt_58e51574",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [],
+      "baseColor": "#45bfc6",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.955,
+        "corrY": 0.998,
+        "corrSleeve": 0.929,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.996,
+        "corrY": 0.994,
+        "corrSleeve": 0.92,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.945,
+        "corrY": 0.997,
+        "corrSleeve": 0.911,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.966,
+        "corrY": 0.993,
+        "corrSleeve": 0.999,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.974,
+        "corrY": 0.998,
+        "corrSleeve": 0.925,
+        "folded": 21,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.972,
+        "corrY": 0.998,
+        "corrSleeve": 0.927,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.962,
+        "corrY": 0.99,
+        "corrSleeve": 0.969,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_5aee6e35",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [
+        "sleeve left in the photo: sleeve edges are 0.07 / 0.28 of hem width"
+      ],
+      "baseColor": "#a09c97",
+      "outfit01": {
+        "verdict": "WARN",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.969,
+        "corrY": 0.99,
+        "corrSleeve": 0.943,
+        "folded": 6,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 5.7 %"
+        ]
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.995,
+        "corrY": 0.988,
+        "corrSleeve": 0.864,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "WARN",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.972,
+        "corrY": 0.982,
+        "corrSleeve": 0.756,
+        "folded": 6,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.76"
+        ]
+      },
+      "outfit17": {
+        "verdict": "WARN",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.957,
+        "corrY": 0.965,
+        "corrSleeve": 0.992,
+        "folded": 187,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 5.4 %"
+        ]
+      },
+      "outfit21": {
+        "verdict": "WARN",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.991,
+        "corrY": 0.988,
+        "corrSleeve": 0.751,
+        "folded": 26,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.75"
+        ]
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.987,
+        "corrY": 0.992,
+        "corrSleeve": 0.834,
+        "folded": 4,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.984,
+        "corrY": 0.96,
+        "corrSleeve": 0.856,
+        "folded": 1,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_5d9384e4",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#cec081",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.975,
+        "corrY": 0.993,
+        "corrSleeve": 0.997,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.998,
+        "corrY": 0.987,
+        "corrSleeve": 0.982,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.968,
+        "corrY": 0.991,
+        "corrSleeve": 0.995,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.978,
+        "corrY": 0.979,
+        "corrSleeve": 1,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.983,
+        "corrY": 0.995,
+        "corrSleeve": 0.997,
+        "folded": 19,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.981,
+        "corrY": 0.994,
+        "corrSleeve": 0.996,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.973,
+        "corrY": 0.989,
+        "corrSleeve": 0.986,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_8f0cd82c",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [],
+      "baseColor": "#697080",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.96,
+        "corrY": 0.995,
+        "corrSleeve": 0.999,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.997,
+        "corrY": 0.993,
+        "corrSleeve": 0.983,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.95,
+        "corrY": 0.992,
+        "corrSleeve": 0.999,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.968,
+        "corrY": 0.982,
+        "corrSleeve": 1,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.975,
+        "corrY": 0.995,
+        "corrSleeve": 0.999,
+        "folded": 22,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.971,
+        "corrY": 0.997,
+        "corrSleeve": 0.999,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.961,
+        "corrY": 0.976,
+        "corrSleeve": 0.999,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_91ebc326",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [],
+      "baseColor": "#202f54",
+      "outfit01": {
+        "verdict": "WARN",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.935,
+        "corrY": 0.994,
+        "corrSleeve": 0.917,
+        "folded": 17,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 16.0 %"
+        ]
+      },
+      "outfit11": {
+        "verdict": "WARN",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.988,
+        "corrY": 0.991,
+        "corrSleeve": 0.902,
+        "folded": 38,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 22.5 %"
+        ]
+      },
+      "outfit15": {
+        "verdict": "WARN",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.932,
+        "corrY": 0.99,
+        "corrSleeve": 0.89,
+        "folded": 240,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 16.7 %"
+        ]
+      },
+      "outfit17": {
+        "verdict": "WARN",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.93,
+        "corrY": 0.979,
+        "corrSleeve": 0.998,
+        "folded": 156,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 4.5 %"
+        ]
+      },
+      "outfit21": {
+        "verdict": "WARN",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.973,
+        "corrY": 0.994,
+        "corrSleeve": 0.907,
+        "folded": 664,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 22.4 %"
+        ]
+      },
+      "outfit26": {
+        "verdict": "WARN",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.967,
+        "corrY": 0.996,
+        "corrSleeve": 0.91,
+        "folded": 505,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 26.2 %"
+        ]
+      },
+      "outfit32": {
+        "verdict": "WARN",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.958,
+        "corrY": 0.973,
+        "corrSleeve": 0.96,
+        "folded": 274,
+        "errors": [
+          "перевёрнутых треугольников в развёртке: 15.1 %"
+        ]
+      }
+    },
+    {
+      "photo": "tshirt_99fdccb7",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [],
+      "baseColor": "#a9a69e",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.963,
+        "corrY": 0.997,
+        "corrSleeve": 0.973,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.997,
+        "corrY": 0.993,
+        "corrSleeve": 0.974,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.95,
+        "corrY": 0.997,
+        "corrSleeve": 0.985,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.959,
+        "corrY": 0.997,
+        "corrSleeve": 0.985,
+        "folded": 13,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.972,
+        "corrY": 0.997,
+        "corrSleeve": 0.993,
+        "folded": 14,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.97,
+        "corrY": 0.996,
+        "corrSleeve": 0.988,
+        "folded": 4,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.955,
+        "corrY": 0.999,
+        "corrSleeve": 0.969,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_b40637fa",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [],
+      "baseColor": "#48454a",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.956,
+        "corrY": 0.993,
+        "corrSleeve": 0.96,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.996,
+        "corrY": 0.987,
+        "corrSleeve": 0.958,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.952,
+        "corrY": 0.994,
+        "corrSleeve": 0.961,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.944,
+        "corrY": 0.994,
+        "corrSleeve": 0.998,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.982,
+        "corrY": 0.994,
+        "corrSleeve": 0.956,
+        "folded": 11,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.978,
+        "corrY": 0.993,
+        "corrSleeve": 0.965,
+        "folded": 5,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.968,
+        "corrY": 0.998,
+        "corrSleeve": 0.957,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_bb140894",
+      "mask": "ok",
+      "landmarks": "uncertain",
+      "anchorIssues": [
+        "sleeve right in the photo: sleeve edges are 0.04 / 0.19 of hem width"
+      ],
+      "baseColor": "#948278",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.971,
+        "corrY": 0.991,
+        "corrSleeve": 0.907,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "WARN",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.998,
+        "corrY": 0.983,
+        "corrSleeve": 0.629,
+        "folded": 0,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.63"
+        ]
+      },
+      "outfit15": {
+        "verdict": "WARN",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.963,
+        "corrY": 0.989,
+        "corrSleeve": 0.41,
+        "folded": 1,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.41"
+        ]
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.975,
+        "corrY": 0.974,
+        "corrSleeve": 0.878,
+        "folded": 3,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "WARN",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.981,
+        "corrY": 0.993,
+        "corrSleeve": 0.348,
+        "folded": 24,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.35"
+        ]
+      },
+      "outfit26": {
+        "verdict": "WARN",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.979,
+        "corrY": 0.992,
+        "corrSleeve": 0.565,
+        "folded": 1,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.56"
+        ]
+      },
+      "outfit32": {
+        "verdict": "WARN",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.97,
+        "corrY": 0.989,
+        "corrSleeve": 0.547,
+        "folded": 0,
+        "errors": [
+          "рукав развёрнут не от плеча к манжете: corr = 0.55"
+        ]
+      }
+    },
+    {
+      "photo": "tshirt_e330e5fa",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#3b434c",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.957,
+        "corrY": 0.998,
+        "corrSleeve": 0.943,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.995,
+        "corrY": 0.993,
+        "corrSleeve": 0.965,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.947,
+        "corrY": 0.996,
+        "corrSleeve": 0.959,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.963,
+        "corrY": 0.991,
+        "corrSleeve": 0.979,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.974,
+        "corrY": 0.998,
+        "corrSleeve": 0.972,
+        "folded": 20,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.971,
+        "corrY": 0.998,
+        "corrSleeve": 0.97,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.961,
+        "corrY": 0.99,
+        "corrSleeve": 0.963,
+        "folded": 0,
+        "errors": []
+      }
+    },
+    {
+      "photo": "tshirt_fbb96cbf",
+      "mask": "ok",
+      "landmarks": "ok",
+      "anchorIssues": [],
+      "baseColor": "#cc2840",
+      "outfit01": {
+        "verdict": "PASS",
+        "front": 106,
+        "sleeves": 15,
+        "base": 308,
+        "corrX": 0.958,
+        "corrY": 0.995,
+        "corrSleeve": 0.967,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit11": {
+        "verdict": "PASS",
+        "front": 169,
+        "sleeves": 42,
+        "base": 294,
+        "corrX": 0.996,
+        "corrY": 0.989,
+        "corrSleeve": 0.96,
+        "folded": 0,
+        "errors": []
+      },
+      "outfit15": {
+        "verdict": "PASS",
+        "front": 1436,
+        "sleeves": 256,
+        "base": 3629,
+        "corrX": 0.947,
+        "corrY": 0.994,
+        "corrSleeve": 0.966,
+        "folded": 1,
+        "errors": []
+      },
+      "outfit17": {
+        "verdict": "PASS",
+        "front": 3491,
+        "sleeves": 10,
+        "base": 4373,
+        "corrX": 0.966,
+        "corrY": 0.987,
+        "corrSleeve": 0.999,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit21": {
+        "verdict": "PASS",
+        "front": 2969,
+        "sleeves": 707,
+        "base": 3879,
+        "corrX": 0.974,
+        "corrY": 0.997,
+        "corrSleeve": 0.965,
+        "folded": 20,
+        "errors": []
+      },
+      "outfit26": {
+        "verdict": "PASS",
+        "front": 1926,
+        "sleeves": 546,
+        "base": 3994,
+        "corrX": 0.97,
+        "corrY": 0.995,
+        "corrSleeve": 0.968,
+        "folded": 2,
+        "errors": []
+      },
+      "outfit32": {
+        "verdict": "PASS",
+        "front": 1819,
+        "sleeves": 338,
+        "base": 3095,
+        "corrX": 0.96,
+        "corrY": 0.995,
+        "corrSleeve": 0.96,
+        "folded": 0,
+        "errors": []
+      }
+    }
+  ]
+}

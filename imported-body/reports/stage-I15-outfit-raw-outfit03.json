@@ -1,0 +1,211 @@
+{
+  "id": "raw-outfit03",
+  "source": "imported-body/assets/outfit-03.fbx",
+  "statureGiven_cm": 175,
+  "weld": {
+    "before": 12138,
+    "after": 2188,
+    "triangles": 4046,
+    "refusedNonManifold": 0,
+    "seamSnapped": 0,
+    "mirrorPaired": 1650,
+    "surfaceSymmetrised": 781,
+    "zeroAreaDropped": 0,
+    "nonManifoldDropped": 0,
+    "windingFixed": 0,
+    "windingDropped": 0
+  },
+  "symmetry_mm": {
+    "mean": 30.23,
+    "max": 386.42
+  },
+  "parts": [
+    {
+      "kind": "shoe_right",
+      "vertices": 266,
+      "triangles": 498,
+      "y_cm": [
+        0,
+        13.3
+      ]
+    },
+    {
+      "kind": "shoe_right",
+      "vertices": 33,
+      "triangles": 48,
+      "y_cm": [
+        9.2,
+        10
+      ]
+    },
+    {
+      "kind": "shoe_right",
+      "vertices": 34,
+      "triangles": 50,
+      "y_cm": [
+        10.1,
+        10.8
+      ]
+    },
+    {
+      "kind": "bottom",
+      "vertices": 251,
+      "triangles": 464,
+      "y_cm": [
+        8.5,
+        99.7
+      ]
+    },
+    {
+      "kind": "shoe_right",
+      "vertices": 31,
+      "triangles": 44,
+      "y_cm": [
+        11,
+        11.7
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 585,
+      "triangles": 1128,
+      "y_cm": [
+        86.3,
+        149.8
+      ]
+    },
+    {
+      "kind": "head",
+      "vertices": 258,
+      "triangles": 518,
+      "y_cm": [
+        149.8,
+        175
+      ]
+    },
+    {
+      "kind": "arm_right",
+      "vertices": 143,
+      "triangles": 273,
+      "y_cm": [
+        135.8,
+        141.6
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 16,
+      "triangles": 22,
+      "y_cm": [
+        97,
+        99.2
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 16,
+      "triangles": 22,
+      "y_cm": [
+        108,
+        110.1
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 16,
+      "triangles": 22,
+      "y_cm": [
+        118.1,
+        120.3
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 16,
+      "triangles": 22,
+      "y_cm": [
+        129.6,
+        131.7
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 16,
+      "triangles": 22,
+      "y_cm": [
+        139.9,
+        141.8
+      ]
+    },
+    {
+      "kind": "shoe_left",
+      "vertices": 266,
+      "triangles": 498,
+      "y_cm": [
+        0,
+        13.3
+      ]
+    },
+    {
+      "kind": "shoe_left",
+      "vertices": 33,
+      "triangles": 48,
+      "y_cm": [
+        9.2,
+        10
+      ]
+    },
+    {
+      "kind": "shoe_left",
+      "vertices": 34,
+      "triangles": 50,
+      "y_cm": [
+        10.1,
+        10.8
+      ]
+    },
+    {
+      "kind": "shoe_left",
+      "vertices": 31,
+      "triangles": 44,
+      "y_cm": [
+        11,
+        11.7
+      ]
+    },
+    {
+      "kind": "arm_left",
+      "vertices": 143,
+      "triangles": 273,
+      "y_cm": [
+        135.8,
+        141.6
+      ]
+    }
+  ],
+  "landmarks_cm": {
+    "height": 175,
+    "ankle": 13.3,
+    "crotch": 76,
+    "waistband": 99.7,
+    "hip": 82.9,
+    "chest": 128.7,
+    "armpit": 133.1,
+    "shoulder": 141.6,
+    "neck_base": 149.8,
+    "topHem": 86.3
+  },
+  "fractions_of_H": {
+    "height": 1,
+    "ankle": 0.076,
+    "crotch": 0.434,
+    "waistband": 0.57,
+    "hip": 0.474,
+    "chest": 0.735,
+    "armpit": 0.76,
+    "shoulder": 0.809,
+    "neck_base": 0.856,
+    "topHem": 0.493
+  },
+  "note": "Обхваты этой фигуры — обхваты ОДЕЖДЫ, а не тела: исходная модель сделана одетой."
+}

@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env.local
+next-env.d.ts
+
+app/**/*.js
+app/**/*.js.map
+app/**/*.d.ts
+lib/**/*.js
+lib/**/*.js.map
+lib/**/*.d.ts

@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-11-29T05:56:01.753Z",
+  "asset": "outfit-outfit07",
+  "shells": 15,
+  "boundaryEdges": 495,
+  "sourceAsymmetry_mm": 16.8,
+  "usableSliderRange": {
+    "chest": 0.81,
+    "waist": 0.27,
+    "hip": 1,
+    "shoulders": 0.4,
+    "arms": 1,
+    "thighs": 1
+  },
+  "flipBudget": 17,
+  "results": [
+    {
+      "label": "base",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    },
+    {
+      "label": "chest=-0.81",
+      "ok": true,
+      "fails": [],
+      "flipped": 7.125
+    },
+    {
+      "label": "chest=0.81",
+      "ok": true,
+      "fails": [],
+      "flipped": 3
+    },
+    {
+      "label": "waist=-0.27",
+      "ok": true,
+      "fails": [],
+      "flipped": 3
+    },
+    {
+      "label": "waist=0.27",
+      "ok": true,
+      "fails": [],
+      "flipped": 1
+    },
+    {
+      "label": "hip=-1",
+      "ok": true,
+      "fails": [],
+      "flipped": 3
+    },
+    {
+      "label": "hip=1",
+      "ok": true,
+      "fails": [],
+      "flipped": 2
+    },
+    {
+      "label": "shoulders=-0.4",
+      "ok": true,
+      "fails": [],
+      "flipped": 1
+    },
+    {
+      "label": "shoulders=0.4",
+      "ok": true,
+      "fails": [],
+      "flipped": 2
+    },
+    {
+      "label": "arms=-1",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    },
+    {
+      "label": "arms=1",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    },
+    {
+      "label": "thighs=-1",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    },
+    {
+      "label": "thighs=1",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    },
+    {
+      "label": "все по максимуму",
+      "ok": true,
+      "fails": [],
+      "flipped": 3
+    },
+    {
+      "label": "все по минимуму",
+      "ok": true,
+      "fails": [],
+      "flipped": 16.3125
+    },
+    {
+      "label": "height 150",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    },
+    {
+      "label": "height 200 proportional",
+      "ok": true,
+      "fails": [],
+      "flipped": 0
+    }
+  ]
+}

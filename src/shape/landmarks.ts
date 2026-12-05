@@ -1,0 +1,433 @@
+import type { Landmark } from '../domain/types';
+
+export interface Pt {
+  x: number;
+  y: number;
+}
+
+export type TShirtLandmarkName =
+  | 'neck_left'
+  | 'neck_right'
+  | 'neck_bottom'
+  | 'shoulder_left'
+  | 'shoulder_right'
+  | 'armpit_left'
+  | 'armpit_right'
+  | 'cuff_left_top'
+  | 'cuff_left_bottom'
+  | 'cuff_right_top'
+  | 'cuff_right_bottom'
+  | 'hem_left'
+  | 'hem_right';
+
+export const TSHIRT_LANDMARK_NAMES: TShirtLandmarkName[] = [
+  'neck_left',
+  'neck_bottom',
+  'neck_right',
+  'shoulder_left',
+  'shoulder_right',
+  'armpit_left',
+  'armpit_right',
+  'cuff_left_top',
+  'cuff_left_bottom',
+  'cuff_right_top',
+  'cuff_right_bottom',
+  'hem_left',
+  'hem_right',
+];
+
+export interface LandmarkEstimate {
+  points: Record<TShirtLandmarkName, Landmark>;
+  contour: Pt[];
+  hull: Pt[];
+  status: 'ok' | 'uncertain';
+  checks: { name: string; pass: boolean; detail: string }[];
+}
+
+export function traceOuterContour(mask: Uint8Array, width: number, height: number): Pt[] {
+  const at = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height && mask[y * width + x] === 1;
+  let sx = -1,
+    sy = -1;
+  outer: for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++)
+      if (at(x, y)) {
+        sx = x;
+        sy = y;
+        break outer;
+      }
+  if (sx < 0) return [];
+  const dx = [-1, -1, 0, 1, 1, 1, 0, -1];
+  const dy = [0, -1, -1, -1, 0, 1, 1, 1];
+  const contour: Pt[] = [];
+  let cx = sx,
+    cy = sy;
+  let dir = 0;
+  let guard = width * height * 4;
+  do {
+    contour.push({ x: cx, y: cy });
+    let found = false;
+    for (let k = 0; k < 8; k++) {
+      const d = (dir + k) % 8;
+      const nx = cx + dx[d]!;
+      const ny = cy + dy[d]!;
+      if (at(nx, ny)) {
+        cx = nx;
+        cy = ny;
+        dir = (d + 5) % 8;
+        found = true;
+        break;
+      }
+    }
+    if (!found) break;
+  } while ((cx !== sx || cy !== sy) && guard-- > 0);
+  return contour;
+}
+
+export function convexHull(points: Pt[]): Pt[] {
+  const pts = [...points].sort((a, b) => a.x - b.x || a.y - b.y);
+  if (pts.length < 3) return pts;
+  const cross = (o: Pt, a: Pt, b: Pt) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lower: Pt[] = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2]!, lower[lower.length - 1]!, p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  const upper: Pt[] = [];
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i]!;
+    while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  upper.pop();
+  lower.pop();
+  return lower.concat(upper);
+}
+
+function distToSegment(p: Pt, a: Pt, b: Pt): number {
+  const vx = b.x - a.x,
+    vy = b.y - a.y;
+  const L2 = vx * vx + vy * vy || 1;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / L2));
+  return Math.hypot(p.x - (a.x + t * vx), p.y - (a.y + t * vy));
+}
+
+function deepestBetween(contour: Pt[], iA: number, iB: number, a: Pt, b: Pt): { index: number; depth: number } {
+  let best = -1,
+    depth = 0;
+  const n = contour.length;
+  let i = iA;
+  const steps = ((iB - iA) % n + n) % n;
+  for (let k = 0; k <= steps; k++) {
+    const d = distToSegment(contour[i]!, a, b);
+    if (d > depth) {
+      depth = d;
+      best = i;
+    }
+    i = (i + 1) % n;
+  }
+  return { index: best, depth };
+}
+
+export function estimateTShirtLandmarks(mask: Uint8Array, width: number, height: number): LandmarkEstimate {
+  const full = traceOuterContour(mask, width, height);
+  const checks: LandmarkEstimate['checks'] = [];
+  const mk = (name: TShirtLandmarkName, p: Pt | null, status: Landmark['status'] = 'ok'): Landmark => ({
+    name,
+    x: p ? Math.round(p.x) : 0,
+    y: p ? Math.round(p.y) : 0,
+    source: 'estimated',
+    status: p ? status : 'unknown',
+  });
+  if (full.length < 20) {
+    const empty = {} as Record<TShirtLandmarkName, Landmark>;
+    for (const n of TSHIRT_LANDMARK_NAMES) empty[n] = mk(n, null);
+    return { points: empty, contour: full, hull: [], status: 'uncertain', checks: [{ name: 'contour', pass: false, detail: 'маска пуста или слишком мала' }] };
+  }
+  const step = Math.max(1, Math.floor(full.length / 1200));
+  const contour = full.filter((_, i) => i % step === 0);
+  const n = contour.length;
+  const hull = convexHull(contour);
+  const hullIdx = hull.map((h) => contour.findIndex((p) => p.x === h.x && p.y === h.y));
+
+  let minX = Infinity,
+    maxX = -Infinity,
+    minY = Infinity,
+    maxY = -Infinity;
+  for (const p of contour) {
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
+  }
+  const W = maxX - minX,
+    H = maxY - minY;
+  const cx = (minX + maxX) / 2;
+
+  const lowerHalf = hull.filter((p) => p.y >= maxY - 0.12 * H);
+  const corner = (side: -1 | 1) => (lowerHalf.length ? lowerHalf : hull).filter((p) => (p.x - cx) * side >= 0)
+    .reduce((a, b) => ((b.y - minY) / H + ((b.x - cx) * side) / W > (a.y - minY) / H + ((a.x - cx) * side) / W ? b : a));
+  const hemL = corner(-1);
+  const hemR = corner(1);
+
+  const upper = hull.filter((p) => p.y < minY + 0.7 * H);
+  const tipL = upper.reduce((a, b) => (b.x < a.x ? b : a));
+  const tipR = upper.reduce((a, b) => (b.x > a.x ? b : a));
+
+  const idxOf = (p: Pt) => hullIdx[hull.indexOf(p)]!;
+  const defR = deepestBetween(contour, idxOf(tipR), idxOf(hemR), tipR, hemR);
+  const defL = deepestBetween(contour, idxOf(hemL), idxOf(tipL), hemL, tipL);
+  let armL = defL.index >= 0 ? contour[defL.index]! : null;
+  let armR = defR.index >= 0 ? contour[defR.index]! : null;
+  const band = (p: Pt) => Math.abs(p.x - cx) < 0.45 * W && p.y < minY + 0.65 * H && p.y > minY + 0.08 * H;
+  const restrict = (iA: number, iB: number, a: Pt, b: Pt) => {
+    let best: Pt | null = null,
+      depth = 0;
+    let i = iA;
+    const steps = ((iB - iA) % n + n) % n;
+    for (let k = 0; k <= steps; k++) {
+      const p = contour[i]!;
+      if (band(p)) {
+        const d = distToSegment(p, a, b);
+        if (d > depth) {
+          depth = d;
+          best = p;
+        }
+      }
+      i = (i + 1) % n;
+    }
+    return best;
+  };
+  if (!armR || !band(armR)) armR = restrict(idxOf(tipR), idxOf(hemR), tipR, hemR) ?? armR;
+  if (!armL || !band(armL)) armL = restrict(idxOf(hemL), idxOf(tipL), hemL, tipL) ?? armL;
+  {
+    const edge = (y: number, side: -1 | 1): number => {
+      const row = Math.round(y) * width;
+      if (side < 0) { for (let x = 0; x < width; x++) if (mask[row + x] === 1) return x; }
+      else { for (let x = width - 1; x >= 0; x--) if (mask[row + x] === 1) return x; }
+      return NaN;
+    };
+    const win = Math.max(2, Math.round(0.03 * H));
+    const nearestOnContour = (x: number, y: number): Pt => contour.reduce((a, b) => (Math.hypot(b.x - x, b.y - y) < Math.hypot(a.x - x, a.y - y) ? b : a));
+    const step = (side: -1 | 1, hem: Pt): Pt | null => {
+      for (let y = Math.round(hem.y - 0.2 * H) - win; y > minY + 0.08 * H; y--) {
+        const lo = edge(y + win, side), hi = edge(y, side);
+        if (!Number.isFinite(lo) || !Number.isFinite(hi)) continue;
+        const out = side < 0 ? lo - hi : hi - lo;
+        if (out > 0.035 * W && out > 0.8 * win) {
+          const p = nearestOnContour(lo, y + win);
+          return band(p) ? p : null;
+        }
+      }
+      return null;
+    };
+    armL = step(-1, hemL) ?? armL;
+    armR = step(1, hemR) ?? armR;
+  }
+
+  const shoulderAbove = (ap: Pt | null, side: -1 | 1): Pt | null => {
+    if (!ap) return null;
+    const x0 = side < 0 ? ap.x - 0.06 * W : ap.x - 0.01 * W;
+    const x1 = side < 0 ? ap.x + 0.01 * W : ap.x + 0.06 * W;
+    let best: Pt | null = null;
+    for (const p of contour) if (p.x >= x0 && p.x <= x1 && p.y < ap.y && (!best || p.y < best.y)) best = p;
+    return best;
+  };
+  const shL = shoulderAbove(armL, -1);
+  const shR = shoulderAbove(armR, 1);
+  const topL: Pt = shL ?? tipL;
+  const topR: Pt = shR ?? tipR;
+  const topLi = contour.indexOf(topL);
+  const topRi = contour.indexOf(topR);
+
+  let neckL: Pt | null = null,
+    neckR: Pt | null = null,
+    neckBottom: Pt | null = null;
+  let neckMeasured = false;
+  let neckDefaulted = false;
+  {
+    const tan35 = Math.tan((35 * Math.PI) / 180);
+    const win = 0.03 * W;
+    const walk = (from: number, dir: 1 | -1, until: number): { pt: Pt; dip: boolean } | null => {
+      let i = from;
+      for (let k = 0; k < n; k++) {
+        const p = contour[i]!;
+        const kk = Math.max(3, Math.round(win / step));
+        const q = contour[(i + dir * kk + n) % n]!;
+        const dx = Math.max(1, Math.abs(q.x - p.x));
+        const slope = (q.y - p.y) / dx;
+        if (Math.abs(p.x - cx) < 0.05 * W) return null;
+        if (Math.abs(p.x - contour[from]!.x) < 0.06 * W) { if (i === until) break; i = (i + dir + n) % n; continue; }
+        if (slope < -tan35) return { pt: p, dip: false };
+        if (slope > tan35) return { pt: p, dip: true };
+        if (i === until) break;
+        i = (i + dir + n) % n;
+      }
+      return null;
+    };
+    const inward = (i0: number): 1 | -1 => {
+      const k = Math.max(3, Math.round((0.05 * W) / step));
+      const a = contour[(i0 + k) % n]!, b = contour[(i0 - k + n) % n]!;
+      return Math.abs(a.x - cx) < Math.abs(b.x - cx) ? 1 : -1;
+    };
+    const l = walk(topLi, inward(topLi), topRi);
+    const r = walk(topRi, inward(topRi), topLi);
+    if (!(l && r)) {
+      const sw = Math.hypot(topR.x - topL.x, topR.y - topL.y);
+      const mx = (topL.x + topR.x) / 2;
+      const nearest = (x: number): Pt => {
+        let best: Pt | null = null;
+        for (let k = 0, i = topLi; k < n; k++, i = (i + 1) % n) {
+          const p = contour[i]!;
+          if (!best || Math.abs(p.x - x) < Math.abs(best.x - x)) best = p;
+          if (i === topRi) break;
+        }
+        return best!;
+      };
+      neckL = nearest(mx - 0.21 * sw);
+      neckR = nearest(mx + 0.21 * sw);
+      neckDefaulted = true;
+    }
+    if (l && r) {
+      neckL = l.pt;
+      neckR = r.pt;
+      if (l.dip || r.dip) {
+        let iA = contour.indexOf(neckL),
+          iB = contour.indexOf(neckR);
+        if (((iB - iA) % n + n) % n > n / 2) [iA, iB] = [iB, iA];
+        const d = deepestBetween(contour, iA, iB, neckL, neckR);
+        if (d.index >= 0) {
+          neckBottom = contour[d.index]!;
+          neckMeasured = true;
+        }
+      }
+    }
+    if (neckL && neckR && !neckBottom) {
+      const nw = Math.hypot(neckR.x - neckL.x, neckR.y - neckL.y);
+      neckBottom = { x: (neckL.x + neckR.x) / 2, y: (neckL.y + neckR.y) / 2 + 0.5 * nw };
+    }
+  }
+  const shoulderL: Pt | null = shL;
+  const shoulderR: Pt | null = shR;
+
+  const arc = (iA: number, iB: number): Pt[] => {
+    const out: Pt[] = [];
+    const steps = ((iB - iA) % n + n) % n;
+    for (let k = 0; k <= steps; k++) out.push(contour[(iA + k) % n]!);
+    return out;
+  };
+  const columnCuff = (tip: Pt) => {
+    const near = contour.filter((p) => Math.abs(p.x - tip.x) < 0.06 * W);
+    return { top: near.reduce((a, b) => (b.y < a.y ? b : a)), bot: near.reduce((a, b) => (b.y > a.y ? b : a)), tip };
+  };
+  const sleeveCuff = (sh: Pt | null, ap: Pt | null, tipFallback: Pt) => {
+    if (!sh || !ap) return columnCuff(tipFallback);
+    const iS = contour.indexOf(sh), iA = contour.indexOf(ap);
+    if (iS < 0 || iA < 0) return columnCuff(tipFallback);
+    const fwd = arc(iS, iA), back = arc(iA, iS).reverse();
+    const s = fwd.length <= back.length ? fwd : back;
+    if (s.length < 8 || s.length > n / 2) return columnCuff(tipFallback);
+    const out = (p: Pt) => distToSegment(p, sh, ap);
+    let ti = 0;
+    s.forEach((p, i) => { if (out(p) > out(s[ti]!)) ti = i; });
+    const tip = s[ti]!;
+    const len = out(tip) || 1;
+    const along = out;
+    const root = { x: (sh.x + ap.x) / 2, y: (sh.y + ap.y) / 2 };
+    const ax = tip.x - root.x, ay = tip.y - root.y, al = Math.hypot(ax, ay) || 1;
+    const across = (p: Pt) => { const dx = tip.x - p.x, dy = tip.y - p.y, dl = Math.hypot(dx, dy) || 1; return Math.abs(dx * ax + dy * ay) / (dl * al) < 0.7; };
+    const corner = (pts: Pt[], a: Pt, b: Pt): Pt => {
+      let best = tip, depth = 0.02 * W;
+      for (const p of pts) {
+        if (along(p) < 0.5 * len || !across(p)) continue;
+        const d = distToSegment(p, a, b);
+        if (d > depth) { depth = d; best = p; }
+      }
+      return best;
+    };
+    return { top: corner(s.slice(0, ti + 1), sh, tip), bot: corner(s.slice(ti), tip, ap), tip };
+  };
+  const cL = sleeveCuff(shL, armL, tipL);
+  const cR = sleeveCuff(shR, armR, tipR);
+
+  const ok = (name: string, pass: boolean, detail: string) => checks.push({ name, pass, detail });
+  const neckW = neckL && neckR ? Math.hypot(neckR.x - neckL.x, neckR.y - neckL.y) : 0;
+  ok('neck_sides_found', !!neckL && !!neckR && neckW > 0.08 * W && neckW < 0.6 * W, neckL && neckR ? `ширина горловины ${(neckW / W).toFixed(2)} ширины вещи${neckDefaulted ? ' — ЗНАЧЕНИЕ ПО УМОЛЧАНИЮ (края воротника не видны на силуэте), проверьте точки' : ''}` : 'стороны горловины не найдены');
+  ok('neck_bottom_measured', neckMeasured, neckMeasured ? 'низ выреза виден на силуэте' : 'низ выреза не виден на силуэте (воротник сзади выше) — поставлено значение по умолчанию, проверьте точку');
+  ok('armpits_found', !!armL && !!armR, armL && armR ? `подмышки на y=${armL.y},${armR.y}` : 'не найдены');
+  ok('armpits_below_shoulders', !!armL && !!armR && !!shoulderL && !!shoulderR && armL.y > shoulderL.y && armR.y > shoulderR.y, 'подмышки ниже плеч');
+  ok('armpits_above_hem', !!armL && !!armR && armL.y < hemL.y - 0.2 * H && armR.y < hemR.y - 0.2 * H, 'подмышки заметно выше подола');
+  const symm = armL && armR ? Math.abs(armL.y - armR.y) / H : 1;
+  ok('armpits_symmetric', symm < 0.08, `разница высоты подмышек ${(symm * 100).toFixed(1)} % высоты`);
+  const sleeveL = shoulderL ? Math.hypot(cL.tip.x - shoulderL.x, cL.tip.y - shoulderL.y) : 0;
+  const sleeveR = shoulderR ? Math.hypot(cR.tip.x - shoulderR.x, cR.tip.y - shoulderR.y) : 0;
+  ok('sleeves_similar', sleeveL > 0 && sleeveR > 0 && Math.abs(sleeveL - sleeveR) / Math.max(sleeveL, sleeveR) < 0.25, `длины рукавов ${sleeveL.toFixed(0)} / ${sleeveR.toFixed(0)} px`);
+  ok('cuffs_outside_body', !!armL && !!armR && cL.tip.x < armL.x - 0.05 * W && cR.tip.x > armR.x + 0.05 * W, 'манжеты снаружи от подмышек');
+
+  {
+    const cover = { сверху: 0, снизу: 0, слева: 0, справа: 0 };
+    for (let x = 0; x < width; x++) { cover.сверху += mask[x] === 1 ? 1 : 0; cover.снизу += mask[(height - 1) * width + x] === 1 ? 1 : 0; }
+    for (let y = 0; y < height; y++) { cover.слева += mask[y * width] === 1 ? 1 : 0; cover.справа += mask[y * width + width - 1] === 1 ? 1 : 0; }
+    const cut = Object.entries(cover).filter(([k, v]) => v / (k === 'сверху' || k === 'снизу' ? width : height) > 0.03).map(([k]) => k);
+    ok('inside_frame', cut.length === 0, cut.length ? `вещь обрезана краем кадра (${cut.join(', ')}) — снимите её целиком` : 'вещь целиком в кадре');
+  }
+
+  const status: LandmarkEstimate['status'] = checks.every((c) => c.pass || c.name === 'neck_bottom_measured') ? 'ok' : 'uncertain';
+  const st = (pass: boolean): Landmark['status'] => (pass ? 'ok' : 'uncertain');
+  const points: Record<TShirtLandmarkName, Landmark> = {
+    neck_left: { ...mk('neck_left', neckL, neckDefaulted ? 'uncertain' : st(checks[0]!.pass)), source: neckDefaulted ? 'default' : 'estimated' },
+    neck_bottom: { ...mk('neck_bottom', neckBottom, neckMeasured ? st(checks[0]!.pass) : 'uncertain'), source: neckMeasured ? 'estimated' : 'default' },
+    neck_right: { ...mk('neck_right', neckR, neckDefaulted ? 'uncertain' : st(checks[0]!.pass)), source: neckDefaulted ? 'default' : 'estimated' },
+    shoulder_left: mk('shoulder_left', shoulderL),
+    shoulder_right: mk('shoulder_right', shoulderR),
+    armpit_left: mk('armpit_left', armL, st(checks[2]!.pass && checks[3]!.pass && checks[4]!.pass && checks[5]!.pass)),
+    armpit_right: mk('armpit_right', armR, st(checks[2]!.pass && checks[3]!.pass && checks[4]!.pass && checks[5]!.pass)),
+    cuff_left_top: mk('cuff_left_top', cL.top, st(checks[6]!.pass)),
+    cuff_left_bottom: mk('cuff_left_bottom', cL.bot, st(checks[6]!.pass)),
+    cuff_right_top: mk('cuff_right_top', cR.top, st(checks[6]!.pass)),
+    cuff_right_bottom: mk('cuff_right_bottom', cR.bot, st(checks[6]!.pass)),
+    hem_left: mk('hem_left', hemL),
+    hem_right: mk('hem_right', hemR),
+  };
+  return { points, contour, hull, status, checks };
+}
+
+export interface TShirtRatios {
+  torsoWidthPx: number;
+  length: number;
+  hemWidth: number;
+  shoulderWidth: number;
+  armholeDepth: number;
+  sleeveLength: number;
+  cuffWidth: number;
+  sleeveAngle: number;
+  neckWidth: number;
+  neckDepth: number;
+}
+
+export function tshirtRatios(p: Record<TShirtLandmarkName, Landmark>): TShirtRatios {
+  const d = (a: Landmark, b: Landmark) => Math.hypot(a.x - b.x, a.y - b.y);
+  const torso = Math.max(1, d(p.armpit_left, p.armpit_right));
+  const shoulderY = (p.shoulder_left.y + p.shoulder_right.y) / 2;
+  const hemY = (p.hem_left.y + p.hem_right.y) / 2;
+  const sleeve = (sh: Landmark, ap: Landmark, ct: Landmark, cb: Landmark) => {
+    const ax = (sh.x + ap.x) / 2,
+      ay = (sh.y + ap.y) / 2;
+    const cxx = (ct.x + cb.x) / 2,
+      cyy = (ct.y + cb.y) / 2;
+    return { len: Math.hypot(cxx - ax, cyy - ay), angle: Math.atan2(cyy - ay, Math.abs(cxx - ax)) };
+  };
+  const sL = sleeve(p.shoulder_left, p.armpit_left, p.cuff_left_top, p.cuff_left_bottom);
+  const sR = sleeve(p.shoulder_right, p.armpit_right, p.cuff_right_top, p.cuff_right_bottom);
+  return {
+    torsoWidthPx: torso,
+    length: (hemY - shoulderY) / torso,
+    hemWidth: d(p.hem_left, p.hem_right) / torso,
+    shoulderWidth: d(p.shoulder_left, p.shoulder_right) / torso,
+    armholeDepth: ((p.armpit_left.y + p.armpit_right.y) / 2 - shoulderY) / torso,
+    sleeveLength: (sL.len + sR.len) / 2 / torso,
+    cuffWidth: (d(p.cuff_left_top, p.cuff_left_bottom) + d(p.cuff_right_top, p.cuff_right_bottom)) / 2 / torso,
+    sleeveAngle: Math.max(0, (sL.angle + sR.angle) / 2),
+    neckWidth: d(p.neck_left, p.neck_right) / torso,
+    neckDepth: (p.neck_bottom.y - (p.neck_left.y + p.neck_right.y) / 2) / torso,
+  };
+}

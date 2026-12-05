@@ -1,0 +1,12 @@
+node_modules/
+.env
+dist/
+.DS_Store
+*.tsbuildinfo
+uploads/
+.demo-accounts.local.json
+
+archive/
+frontend/public/ort/
+
+.docker-local/

@@ -1,0 +1,61 @@
+name: fitcast
+services:
+  fitcast-db:
+    image: postgres:16-alpine
+    container_name: fitcast-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fitcast
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: fitcast
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitcast -d fitcast"]
+      interval: 5s
+      retries: 20
+    mem_limit: 256m
+    cpus: 0.5
+
+  fitcast-rec:
+    image: fitcast-rec:prod
+    container_name: fitcast-rec
+    restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.5
+
+  fitcast-api:
+    image: fitcast-api:prod
+    container_name: fitcast-api
+    restart: unless-stopped
+    depends_on:
+      fitcast-db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://fitcast:${DB_PASSWORD}@fitcast-db:5432/fitcast?schema=public
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      JWT_EXPIRES_IN: 1d
+      PORT: 3002
+      FRONTEND_ORIGIN: https://fitcast.aican.cloud
+      RECOMMENDATION_SERVICE_URL: http://fitcast-rec:8010
+    volumes: ["uploads:/app/uploads"]
+    networks: [default, platform]
+    mem_limit: 384m
+    cpus: 1
+
+  fitcast-web:
+    image: fitcast-web:prod
+    container_name: fitcast-web
+    restart: unless-stopped
+    networks: [platform]
+    mem_limit: 384m
+    cpus: 1
+
+networks:
+  default:
+    ipam:
+      config: [{ subnet: 10.252.0.0/24 }]
+  platform:
+    name: platforms_default
+    external: true
+volumes:
+  db:
+  uploads:

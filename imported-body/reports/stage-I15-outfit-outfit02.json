@@ -1,0 +1,112 @@
+{
+  "id": "outfit02",
+  "source": "imported-body/out/layered-outfit02.json",
+  "statureGiven_cm": 175,
+  "weld": {
+    "before": 1483,
+    "after": 1483,
+    "triangles": 2840,
+    "refusedNonManifold": 0,
+    "seamSnapped": 50,
+    "mirrorPaired": 885,
+    "surfaceSymmetrised": 818,
+    "zeroAreaDropped": 0,
+    "nonManifoldDropped": 0,
+    "windingFixed": 0,
+    "windingDropped": 0
+  },
+  "symmetry_mm": {
+    "mean": 0.13,
+    "max": 6.86
+  },
+  "parts": [
+    {
+      "kind": "shoe_right",
+      "vertices": 90,
+      "triangles": 176,
+      "y_cm": [
+        0,
+        13.3
+      ]
+    },
+    {
+      "kind": "arm_right",
+      "vertices": 141,
+      "triangles": 270,
+      "y_cm": [
+        132.5,
+        143.3
+      ]
+    },
+    {
+      "kind": "head",
+      "vertices": 133,
+      "triangles": 250,
+      "y_cm": [
+        141.7,
+        175
+      ]
+    },
+    {
+      "kind": "shoe_left",
+      "vertices": 92,
+      "triangles": 180,
+      "y_cm": [
+        0,
+        13.3
+      ]
+    },
+    {
+      "kind": "arm_left",
+      "vertices": 138,
+      "triangles": 266,
+      "y_cm": [
+        132.4,
+        142.9
+      ]
+    },
+    {
+      "kind": "bottom",
+      "vertices": 225,
+      "triangles": 436,
+      "y_cm": [
+        7.7,
+        92.4
+      ]
+    },
+    {
+      "kind": "top",
+      "vertices": 664,
+      "triangles": 1262,
+      "y_cm": [
+        90.2,
+        152.1
+      ]
+    }
+  ],
+  "landmarks_cm": {
+    "height": 175,
+    "ankle": 13.3,
+    "crotch": 77.2,
+    "waistband": 92.4,
+    "hip": 84,
+    "chest": 128,
+    "armpit": 132.4,
+    "shoulder": 143.3,
+    "neck_base": 141.7,
+    "topHem": 90.2
+  },
+  "fractions_of_H": {
+    "height": 1,
+    "ankle": 0.076,
+    "crotch": 0.441,
+    "waistband": 0.528,
+    "hip": 0.48,
+    "chest": 0.731,
+    "armpit": 0.756,
+    "shoulder": 0.819,
+    "neck_base": 0.81,
+    "topHem": 0.515
+  },
+  "note": "Обхваты этой фигуры — обхваты ОДЕЖДЫ, а не тела: исходная модель сделана одетой."
+}

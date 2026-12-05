@@ -1,0 +1,224 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GarmentType {
+  TSHIRT
+  SHIRT
+  JACKET
+  COAT
+  SWEATER
+  HOODIE
+  CARDIGAN
+  BLAZER
+  PANTS
+  JEANS
+  SHORTS
+  SKIRT
+  DRESS
+  SHOES
+  ACCESSORY
+}
+
+enum BodySex {
+  MALE
+  FEMALE
+}
+
+enum FitTag {
+  GOOD
+  TIGHT
+  LOOSE
+}
+
+enum EventType {
+  CASUAL
+  GYM
+  BUSINESS
+  FORMAL
+  OUTDOOR
+  DATE
+  WEDDING_GUEST
+  INTERVIEW
+  PARTY
+  THEATER
+  TRAVEL
+  STUDY
+  FAMILY_WALK
+}
+
+model User {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  name           String?  @db.VarChar(80)
+  city           String?  @db.VarChar(100)
+  bio            String?  @db.VarChar(300)
+  sex            BodySex?
+  bodyShape      Json?    @map("body_shape")
+  isAdmin        Boolean  @default(false) @map("is_admin")
+  sessionVersion Int      @default(0) @map("session_version")
+  passwordHash   String   @map("password_hash")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  wardrobeItems  WardrobeItem[]
+  savedOutfits   SavedOutfit[]
+  events         UserEvent[]
+  outfitFeedback OutfitFeedback[]
+  wornOutfits    WornOutfit[]
+  problemReports ProblemReport[] @relation("ReportAuthor")
+  handledReports ProblemReport[] @relation("ReportHandler")
+
+  @@map("users")
+}
+
+model UserEvent {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  title     String    @db.VarChar(100)
+  eventType EventType @map("event_type")
+  startsAt  DateTime  @map("starts_at")
+  city      String?   @db.VarChar(100)
+  note      String?   @db.VarChar(300)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  savedOutfits SavedOutfit[]
+
+  @@index([userId, startsAt])
+  @@map("user_events")
+}
+
+enum FeedbackVerdict {
+  LIKE
+  DISLIKE
+}
+
+model OutfitFeedback {
+  id            String          @id @default(uuid())
+  userId        String          @map("user_id")
+  outfitKey     String          @map("outfit_key")
+  itemIds       String[]        @map("item_ids")
+  context       String
+  eventId       String?         @map("event_id")
+  eventType     EventType       @map("event_type")
+  temperatureC  Float           @map("temperature_c")
+  precipitation String
+  score         Float?
+  verdict       FeedbackVerdict
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, outfitKey, context])
+  @@index([userId])
+  @@map("outfit_feedback")
+}
+
+model WardrobeItem {
+  id            String      @id @default(uuid())
+  userId        String      @map("user_id")
+  type          GarmentType
+  dominantColor String      @map("dominant_color")
+  colorHex      String?     @map("color_hex")
+  fitTag        FitTag      @map("fit_tag")
+  imageUrl      String?     @map("image_url")
+  garment3d     Json?       @map("garment_3d")
+  textureUrl    String?     @map("texture_url")
+  attributes    Json?
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfitItems OutfitItem[]
+
+  @@index([userId])
+  @@map("wardrobe_items")
+}
+
+model SavedOutfit {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  name        String
+  eventType   EventType @map("event_type")
+  eventId     String?   @map("event_id")
+  explanation String?   @db.VarChar(400)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event UserEvent?   @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  items OutfitItem[]
+
+  @@index([userId])
+  @@map("saved_outfits")
+}
+
+model OutfitItem {
+  outfitId String @map("outfit_id")
+  itemId   String @map("item_id")
+
+  outfit SavedOutfit  @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  item   WardrobeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([outfitId, itemId])
+  @@map("outfit_items")
+}
+
+model WornOutfit {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  outfitKey String   @map("outfit_key")
+  itemIds   String[] @map("item_ids")
+  wornOn    DateTime @map("worn_on") @db.Date
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, outfitKey, wornOn])
+  @@index([userId, wornOn])
+  @@map("worn_outfits")
+}
+
+enum ProblemKind {
+  FITTING_3D
+  RECOMMENDATION
+  WARDROBE
+  OTHER
+}
+
+enum ProblemStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  DISMISSED
+}
+
+model ProblemReport {
+  id                String        @id @default(uuid())
+  userId            String        @map("user_id")
+  kind              ProblemKind
+  message           String        @db.VarChar(1000)
+  page              String        @db.VarChar(200)
+  itemIds           String[]      @map("item_ids")
+  context           Json?
+  status            ProblemStatus @default(OPEN)
+  statusChangedAt   DateTime?     @map("status_changed_at")
+  statusChangedById String?       @map("status_changed_by_id")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  user            User  @relation("ReportAuthor", fields: [userId], references: [id], onDelete: Cascade)
+  statusChangedBy User? @relation("ReportHandler", fields: [statusChangedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@map("problem_reports")
+}
